@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laag Ta?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe4ec, #fce1d8, #f8c8dc);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            z-index: 0;
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.35);
+            top: -100px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 182, 193, 0.35);
+            bottom: -150px;
+            right: -100px;
+        }
+
+        #content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 430px;
+            padding: 45px 25px;
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 25px;
+
+            box-shadow: 0 15px 40px rgba(190, 80, 120, 0.18);
+
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #content h2 {
+            color: #b83264;
+            font-size: 32px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(184, 50, 100, 0.12);
+        }
+
+        #yesButton, #noButton {
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 15px;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        #yesButton {
+            background: linear-gradient(135deg, #ff6b91, #e83e73);
+            color: white;
+        }
+
+        #noButton {
+            background: linear-gradient(135deg, #888, #555);
+            color: white;
+        }
+
+        #yesButton:hover, #noButton:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesButton:active, #noButton:active {
+            transform: scale(0.95);
+        }
+
+        #noButton:disabled {
+            background: #ddd;
+            color: #666;
+            box-shadow: none;
+        }
+
+        #message {
+            color: #b83264;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .heart {
+            position: fixed;
+            top: -100px;
+            width: 100px;
+            height: 100px;
+
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.6"><path fill="%23FF0000" d="M16 29.6c-1-.6-21-12.6-16-20C5.7 5.6 10.3 4 16 11c5.7-7 10.3-5.4 16-2.6 5 7.4-15 19.6-16 20z"/></svg>');
+
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fall 4s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            #content {
+                padding: 35px 15px;
+            }
+
+            #content h2 {
+                font-size: 27px;
+            }
+
+            #yesButton, #noButton {
+                font-size: 18px;
+                padding: 13px 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="content">
+        <h2 id="question">laag ta?</h2>
+
+        <button id="yesButton">YES</button>
+        <button id="noButton">NO</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        var noClickCount = 0;
+
+        document.getElementById('noButton').addEventListener('click', function() {
+            noClickCount++;
+
+            if (noClickCount == 1) {
+                document.getElementById('yesButton').style.fontSize = '30px';
+            } else if (noClickCount == 2) {
+                this.style.fontSize = '10px';
+                document.getElementById('yesButton').style.fontSize = '40px';
+            } else if (noClickCount == 3) {
+                document.getElementById('yesButton').style.fontSize = '90px';
+                this.style.fontSize = '7px';
+            } else if (noClickCount == 4) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * window.innerWidth + 'px';
+                this.style.top = Math.random() * window.innerHeight + 'px';
+            } else if (noClickCount >= 5 && noClickCount < 10) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * window.innerWidth + 'px';
+                this.style.top = Math.random() * window.innerHeight + 'px';
+            } else if (noClickCount >= 10 && noClickCount < 15) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * window.innerWidth + 'px';
+                this.style.top = Math.random() * window.innerHeight + 'px';
+
+                document.getElementById('message').innerText = 'di jod ka sure ba?';
+                document.getElementById('message').style.position = 'absolute';
+                document.getElementById('message').style.left = this.style.left;
+                document.getElementById('message').style.top = parseFloat(this.style.top) + 50 + 'px';
+            } else if (noClickCount == 15) {
+                document.getElementById('message').innerText = 'Imong gi guba shang uwu :{';
+                this.disabled = true;
+                this.style.color = grey;
+                document.getElementById('message').innerText = 'Imong gi guba shang uwu :{';
+            }
+        });
+
+        document.getElementById('yesButton').addEventListener('click', function() {
+            document.getElementById('question').innerText = 'YEY ASA MAN TA? OTW';
+
+            for (var i = 0; i < 100; i++) {
+                var heart = document.createElement('div');
+                heart.className = 'heart';
+
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+
+                document.body.appendChild(heart);
+            }
+
+            document.getElementById('yesButton').style.display = 'none';
+            document.getElementById('noButton').style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>
